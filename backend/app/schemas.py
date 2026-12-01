@@ -1,4 +1,4 @@
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 
 class ProductOut(BaseModel):
@@ -19,7 +19,7 @@ class ProductOut(BaseModel):
 class OrderItemCreate(BaseModel):
     product_id: str
     size: str
-    quantity: int
+    quantity: int = Field(ge=1)
 
 
 class OrderCreate(BaseModel):

@@ -93,6 +93,14 @@ def create_checkout_session(order_data: OrderCreate, db: Session = Depends(get_d
                 status_code=404,
                 detail=f"Producto con id '{item.product_id}' no encontrado",
             )
+        # Validar que la talla existe para este producto
+        available_sizes = product.sizes.split(",")
+        if item.size not in available_sizes:
+            raise HTTPException(
+                status_code=422,
+                detail=f"Talla '{item.size}' no disponible para '{product.name}'. Tallas válidas: {', '.join(available_sizes)}",
+            )
+
         order_items_data.append({
             "product_id": product.id,
             "product_name": product.name,
