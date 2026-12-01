@@ -1,5 +1,6 @@
 import os
 import stripe
+from decimal import Decimal
 from fastapi import FastAPI, Depends, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
@@ -83,7 +84,7 @@ def get_product(product_id: str, db: Session = Depends(get_db)):
 def create_checkout_session(order_data: OrderCreate, db: Session = Depends(get_db)):
     # Validar productos y obtener precios de la BBDD (nunca del frontend)
     order_items_data = []
-    total = 0.0
+    total = Decimal("0")
 
     for item in order_data.items:
         product = db.query(Product).filter(Product.id == item.product_id).first()
