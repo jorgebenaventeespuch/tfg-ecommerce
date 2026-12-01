@@ -1,4 +1,4 @@
-from sqlalchemy import Column, String, Float, Integer, ForeignKey, DateTime, Text
+from sqlalchemy import Column, String, Float, Integer, ForeignKey, DateTime, Text, Numeric
 from sqlalchemy.orm import relationship
 from datetime import datetime, timezone
 from app.database import Base
@@ -9,7 +9,7 @@ class Product(Base):
 
     id = Column(String, primary_key=True)
     name = Column(String, nullable=False)
-    price = Column(Float, nullable=False)
+    price = Column(Numeric(10, 2), nullable=False)
     image = Column(String, nullable=False)
     hover_image = Column(String, nullable=True)
     images = Column(Text, nullable=True)
@@ -29,7 +29,7 @@ class Order(Base):
     city = Column(String, nullable=False)
     postal_code = Column(String, nullable=False)
     country = Column(String, nullable=False)
-    total = Column(Float, nullable=False)
+    total = Column(Numeric(10, 2), nullable=False)
     status = Column(String, default="confirmed")
     created_at = Column(DateTime, default=lambda: datetime.now(timezone.utc))
 
@@ -45,6 +45,6 @@ class OrderItem(Base):
     product_name = Column(String, nullable=False)
     size = Column(String, nullable=False)
     quantity = Column(Integer, nullable=False)
-    price = Column(Float, nullable=False)
+    price = Column(Numeric(10, 2), nullable=False)
 
     order = relationship("Order", back_populates="items")
