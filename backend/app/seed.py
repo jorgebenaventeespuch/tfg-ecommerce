@@ -54,15 +54,12 @@ products_data = [
 def seed():
     db = SessionLocal()
 
-    db.query(Product).delete()
-    db.commit()
-
     for product_data in products_data:
         product = Product(**product_data)
-        db.add(product)
+        db.merge(product)
 
     db.commit()
-    print(f"Se han insertado {len(products_data)} productos correctamente.")
+    print(f"Seed completado: {len(products_data)} productos sincronizados.")
     db.close()
 
 
