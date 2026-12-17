@@ -19,10 +19,7 @@ export default function AddToCart({ product }: Props) {
         {product.sizes.map((size) => (
           <button
             key={size}
-            onClick={() => {
-              console.log("Talla clickada:", size);
-              setSelectedSize(size);
-            }}
+            onClick={() => setSelectedSize(size)}
             className={`border px-4 py-2 transition-colors ${
             selectedSize === size
             ? "border-black bg-black text-white"
@@ -36,7 +33,6 @@ export default function AddToCart({ product }: Props) {
 
       <button
         onClick={() => {
-          console.log("Click añadir, talla:", selectedSize);
           if (!selectedSize) {
             alert("Selecciona una talla");
             return;

@@ -1,0 +1,14 @@
+# Variables de entorno y credenciales (nunca en el repositorio)
+.env
+.env.*
+
+# Python
+venv/
+__pycache__/
+*.pyc
+
+# Base de datos SQLite de desarrollo local
+*.db
+
+# Sistema
+.DS_Store

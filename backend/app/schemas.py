@@ -1,7 +1,7 @@
 from pydantic import BaseModel, Field
 
 
-class ProductOut(BaseModel):
+class ProductOut(BaseModel): #Es la estructura con la que el backend devuelve un producto al frontend.
     id: str
     name: str
     price: float
@@ -16,13 +16,13 @@ class ProductOut(BaseModel):
         from_attributes = True
 
 
-class OrderItemCreate(BaseModel):
+class OrderItemCreate(BaseModel): #formato de cada producto que el frontend envía cuando quiere crear una compra.
     product_id: str
     size: str
     quantity: int = Field(ge=1)
 
 
-class OrderCreate(BaseModel):
+class OrderCreate(BaseModel): #estructura completa de la request que inicia una compra.
     customer_name: str
     customer_email: str
     customer_phone: str
@@ -33,7 +33,7 @@ class OrderCreate(BaseModel):
     items: list[OrderItemCreate]
 
 
-class OrderItemOut(BaseModel):
+class OrderItemOut(BaseModel): #formato de salida de cada producto perteneciente a un pedido ya registrado.
     id: int
     product_id: str
     product_name: str
@@ -45,7 +45,7 @@ class OrderItemOut(BaseModel):
         from_attributes = True
 
 
-class OrderOut(BaseModel):
+class OrderOut(BaseModel): #formato con el que el backend devuelve un pedido completo y sus líneas.
     id: int
     customer_name: str
     customer_email: str

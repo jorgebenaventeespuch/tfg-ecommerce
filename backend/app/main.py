@@ -1,4 +1,5 @@
 import os
+import json
 import stripe
 from decimal import Decimal
 from fastapi import FastAPI, Depends, HTTPException, Request
@@ -30,7 +31,7 @@ app.add_middleware(
 )
 
 
-@app.get("/productos", response_model=list[ProductOut])
+@app.get("/productos", response_model=list[ProductOut]) #“Si llega una request GET a /productos, ejecuta esta función.”
 def get_products(category: str | None = None, search: str | None = None, db: Session = Depends(get_db)):
     query = db.query(Product)
 
@@ -172,18 +173,21 @@ def create_checkout_session(order_data: OrderCreate, db: Session = Depends(get_d
 async def stripe_webhook(request: Request, db: Session = Depends(get_db)):
     payload = await request.body()
 
+    # Nota: la firma del evento (Stripe-Signature) no se verifica en este
+    # prototipo; queda documentado como limitación y mejora futura.
     try:
-        event = stripe.Event.construct_from(
-            stripe.util.json.loads(payload), stripe.api_key
-        )
-    except Exception:
+        event = json.loads(payload)
+    except ValueError:
         raise HTTPException(status_code=400, detail="Evento inválido")
 
-    if event.type == "checkout.session.completed":
-        session = event.data.object
-        order_id = session.metadata.get("order_id")
+    if not isinstance(event, dict):
+        raise HTTPException(status_code=400, detail="Evento inválido")
 
-        if order_id:
+    if event.get("type") == "checkout.session.completed":
+        session = event.get("data", {}).get("object", {})
+        order_id = (session.get("metadata") or {}).get("order_id")
+
+        if order_id and str(order_id).isdigit():
             order = db.query(Order).filter(Order.id == int(order_id)).first()
             if order:
                 order.status = "confirmed"
