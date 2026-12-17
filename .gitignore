@@ -12,3 +12,7 @@ __pycache__/
 
 # Sistema
 .DS_Store
+
+# Instrucciones para asistentes de IA (solo locales)
+AGENTS.md
+CLAUDE.md
